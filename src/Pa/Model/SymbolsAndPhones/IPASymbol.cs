@@ -151,8 +151,12 @@ namespace SIL.Pa.Model
 		{
 			get
 			{
-				return (_aFeatures == null && _aMask != null && !_aMask.IsEmpty ?
-					App.AFeatureCache.GetFeatureList(_aMask) : _aFeatures).ToList();
+				// Return the list itself, not a copy: on modern .NET the XmlSerializer adds the
+				// items it reads to the list the getter returns, and a copy would lose them.
+				if (_aFeatures == null && _aMask != null && !_aMask.IsEmpty)
+					return App.AFeatureCache.GetFeatureList(_aMask).ToList();
+
+				return _aFeatures ?? (_aFeatures = new List<string>(0));
 			}
 			set { _aFeatures = value; }
 		}
