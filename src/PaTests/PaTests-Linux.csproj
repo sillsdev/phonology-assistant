@@ -118,6 +118,7 @@
     <Compile Include="FeatureMaskTests.cs" />
     <Compile Include="FFSearchEngineTests.cs" />
     <Compile Include="MiscControlTests.cs" />
+    <Compile Include="IPASymbolTests.cs" />
     <Compile Include="MiscTests.cs" />
     <Compile Include="PatternGroupTests.cs" />
     <Compile Include="PhoneCacheTests.cs" />
